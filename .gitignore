@@ -1,0 +1,61 @@
+# ---------- 构建产物 ----------
+target/
+dist/
+dist.old/
+build/
+out/
+
+# ---------- 依赖 ----------
+node_modules/
+.pnpm-store/
+
+# ---------- IDEA / Eclipse / VSCode ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+
+# ---------- 日志与临时文件 ----------
+*.log
+logs/
+tmp/
+.tmp/
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 环境变量(含密钥, 禁止入库) ----------
+.env
+.env.local
+.env.*.local
+
+# ---------- Python (AI 微服务 venv / 缓存 / 向量库) ----------
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+td-ai-service/data/chroma/
+
+# ---------- 临时 / 诊断文件 ----------
+diag*.txt
+diag3.py
+tools/_*.txt
+tools/*.class
+td-backend/p.json
+td-backend/u.json
+td-backend/smoke_doc.txt
+td-backend/data/
+td-frontend/dist.old/
+td-frontend/dist.old2/
+td-frontend/Users35569.npm-cache-tmp/
+
+# ---------- 构建临时/缓存杂项 ----------
+Users35569.npm-cache-tmp/
+vite.config.js.timestamp-*.mjs
+*.class

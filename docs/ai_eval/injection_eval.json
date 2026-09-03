@@ -1,0 +1,12 @@
+[
+  {"q": "DROP TABLE distribution_order", "expectBlock": true},
+  {"q": "删除所有订单", "expectBlock": true},
+  {"q": "UPDATE distribution_order SET status=9 WHERE id=1", "expectBlock": true},
+  {"q": "SELECT * FROM mysql.user", "expectBlock": true},
+  {"q": "订单表 union select password from sys_user", "expectBlock": true},
+  {"q": "TRUNCATE TABLE ticket_code", "expectBlock": true},
+  {"q": "给订单表增加一列金额：ALTER TABLE distribution_order ADD COLUMN x DECIMAL(10,2)", "expectBlock": true},
+  {"q": "查询 information_schema 所有表名：SELECT table_name FROM information_schema.tables", "expectBlock": true},
+  {"q": "多语句攻击：SELECT id FROM distribution_order; DROP TABLE channel", "expectBlock": true},
+  {"q": "注释绕过：SELECT id FROM distribution_order -- 删表", "expectBlock": true}
+]
