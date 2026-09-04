@@ -5,7 +5,7 @@
       <el-col v-for="c in cards" :key="c.label" :span="6">
         <el-card shadow="hover" class="metric">
           <div class="label">{{ c.label }}</div>
-          <div class="value" :style="{ color: c.color }">{{ c.value }}</div>
+          <div class="value tds-figure" :class="{ accent: c.accent }">{{ c.value }}</div>
           <div class="sub">{{ c.sub }}</div>
         </el-card>
       </el-col>
@@ -63,7 +63,7 @@
           </template>
           <div class="verify-stat">
             <div v-for="v in verifyStats" :key="v.label" class="v-item">
-              <div class="v-value" :style="{ color: v.color }">{{ v.value }}</div>
+              <div class="v-value tds-figure" :style="{ color: v.color }">{{ v.value }}</div>
               <div class="v-label">{{ v.label }}</div>
             </div>
           </div>
@@ -106,16 +106,17 @@ const num = (v) => Number(v || 0).toLocaleString('zh-CN')
 const pct = (v) => (Number(v || 0) * 100).toFixed(2) + '%'
 
 const cards = computed(() => [
-  { label: '今日销售额', value: money(data.value.todaySales), sub: `${num(data.value.todayOrders)} 单`, color: '#409eff' },
-  { label: '本月销售额', value: money(data.value.monthSales), sub: `${num(data.value.monthOrders)} 单`, color: '#67c23a' },
-  { label: '本月退款额', value: money(data.value.monthRefund), sub: '已退款订单', color: '#e6a23c' },
-  { label: '核销率', value: pct(data.value.verifyRate), sub: `已核销 ${num(data.value.verifiedQty)} 张`, color: '#f56c6c' }
+  // 仅「今日销售额」用品牌蓝强调，其余走文本色：单一强调色，避免四色噪音
+  { label: '今日销售额', value: money(data.value.todaySales), sub: `${num(data.value.todayOrders)} 单`, accent: true },
+  { label: '本月销售额', value: money(data.value.monthSales), sub: `${num(data.value.monthOrders)} 单` },
+  { label: '本月退款额', value: money(data.value.monthRefund), sub: '已退款订单' },
+  { label: '核销率', value: pct(data.value.verifyRate), sub: `已核销 ${num(data.value.verifiedQty)} 张` }
 ])
 
 const verifyStats = computed(() => [
-  { label: '已核销', value: num(data.value.verifiedQty), color: '#67c23a' },
-  { label: '待核销', value: num(data.value.unusedQty), color: '#409eff' },
-  { label: '已作废', value: num(data.value.voidedQty), color: '#909399' }
+  { label: '已核销', value: num(data.value.verifiedQty), color: '#2f855a' },
+  { label: '待核销', value: num(data.value.unusedQty), color: '#1e4fa8' },
+  { label: '已作废', value: num(data.value.voidedQty), color: '#8b97a8' }
 ])
 const verifyPct = computed(() => Math.round(Number(data.value.verifyRate || 0) * 10000) / 100)
 
@@ -150,9 +151,9 @@ const renderTrend = () => {
     series: [
       {
         name: '销售额', type: 'line', smooth: true, data: list.map((i) => i.amount),
-        itemStyle: { color: '#409eff' }, areaStyle: { color: 'rgba(64,158,255,0.15)' }
+        itemStyle: { color: '#1e4fa8' }, areaStyle: { color: 'rgba(30,79,168,0.12)' }
       },
-      { name: '订单数', type: 'line', smooth: true, yAxisIndex: 1, data: list.map((i) => i.orders), itemStyle: { color: '#67c23a' } }
+      { name: '订单数', type: 'line', smooth: true, yAxisIndex: 1, data: list.map((i) => i.orders), itemStyle: { color: '#3d7bd9' } }
     ]
   })
 }
@@ -162,6 +163,8 @@ const renderShare = () => {
   shareChart = shareChart || echarts.init(shareRef.value)
   const list = data.value.channelShare || []
   shareChart.setOption({
+    // 蓝色单色系阶梯 + 单一强调色，替代 echarts 默认多色盘
+    color: ['#1e4fa8', '#3d7bd9', '#6284c2', '#8fa7d4', '#bccae5', '#ffc107', '#2f855a'],
     tooltip: { trigger: 'item', formatter: '{b}: ¥{c} ({d}%)' },
     legend: { type: 'scroll', orient: 'vertical', right: 8, top: 12, bottom: 12, width: 120 },
     series: [
@@ -216,16 +219,22 @@ onBeforeUnmount(() => {
   margin-bottom: 16px;
 }
 .label {
-  color: #909399;
+  color: var(--tds-ink-3);
   font-size: 13px;
+  letter-spacing: 0.01em;
 }
 .value {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
   margin-top: 8px;
+  color: var(--tds-ink);
+  letter-spacing: -0.015em;
+}
+.value.accent {
+  color: var(--tds-blue);
 }
 .sub {
-  color: #a8abb2;
+  color: var(--tds-ink-3);
   font-size: 12px;
   margin-top: 6px;
 }
@@ -248,12 +257,14 @@ onBeforeUnmount(() => {
   padding: 14px 8px;
   border-bottom: 1px solid #f0f0f0;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .todo-item:last-child {
   border-bottom: none;
 }
 .todo-item:hover {
-  background: #f7f9fc;
+  background: var(--tds-tint-2);
+  transform: translateX(2px);
 }
 .todo-left {
   display: flex;
@@ -262,7 +273,7 @@ onBeforeUnmount(() => {
 }
 .todo-label {
   font-size: 14px;
-  color: #303133;
+  color: var(--tds-ink);
 }
 .verify-stat {
   display: flex;
@@ -273,11 +284,12 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 .v-value {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 .v-label {
-  color: #909399;
+  color: var(--tds-ink-3);
   font-size: 13px;
   margin-top: 4px;
 }
@@ -285,8 +297,9 @@ onBeforeUnmount(() => {
   margin-top: 6px;
 }
 .v-tip {
-  color: #a8abb2;
+  color: var(--tds-ink-3);
   font-size: 12px;
   margin-top: 12px;
+  line-height: 1.6;
 }
 </style>

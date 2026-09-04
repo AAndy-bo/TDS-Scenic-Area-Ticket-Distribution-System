@@ -1,0 +1,14 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', flexDirection: 'row' }}>
+  <Box style={{ width: 360, background: '#0E3F8C', padding: '64px 40px', justifyContent: 'center' }}>
+    <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#FFFFFF' }}>目录</Text>
+    <Text style={{ fontSize: 16, color: '#9DB6E0', marginTop: 10, letterSpacing: 3 }}>CONTENTS</Text>
+  </Box>
+  <Box style={{ flex: 1, padding: '48px 56px', justifyContent: 'center', gap: 20 }}>
+    {[['01', '绪论'], ['02', '需求分析'], ['03', '系统设计与实现'], ['04', '系统测试'], ['05', '部署与总结']].map((it, i) => (
+      <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 20, padding: '14px 18px', background: '#F7F9FC', borderRadius: 10, borderLeft: '4px solid #1E4FA8' }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', width: 54 }}>{it[0]}</Text>
+        <Text style={{ fontSize: 24, fontWeight: '600', color: '#1A2230' }}>{it[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+</Slide>

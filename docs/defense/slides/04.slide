@@ -1,0 +1,60 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 100, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flex: 1, flexDirection: 'row', padding: 0 }}>
+    <Box style={{ width: '55%', background: '#F7F9FC', justifyContent: 'center', alignItems: 'center', padding: 20 }}>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', alignSelf: 'flex-start', marginBottom: 6, marginLeft: 8 }}>传统景区门票分销链路</Text>
+      <svg width={600} height={500} viewBox='0 0 640 560'>
+        <defs>
+          <marker id='ah4' markerWidth='10' markerHeight='10' refX='8' refY='3' orient='auto' markerUnits='strokeWidth'>
+            <path d='M0,0 L8,3 L0,6 Z' fill='#8B97A8' />
+          </marker>
+        </defs>
+        <rect x='24' y='210' width='120' height='110' rx='10' fill='#0E3F8C' />
+        <text x='84' y='252' textAnchor='middle' fontSize='18' fontWeight='bold' fill='#FFFFFF'>景区</text>
+        <text x='84' y='278' textAnchor='middle' fontSize='13' fill='#BBD0F2'>门票源头</text>
+        <rect x='210' y='118' width='120' height='58' rx='8' fill='#3D7BD9' />
+        <text x='270' y='153' textAnchor='middle' fontSize='15' fill='#FFFFFF'>总代理</text>
+        <rect x='210' y='208' width='120' height='58' rx='8' fill='#3D7BD9' />
+        <text x='270' y='243' textAnchor='middle' fontSize='15' fill='#FFFFFF'>OTA 平台</text>
+        <rect x='210' y='298' width='120' height='58' rx='8' fill='#3D7BD9' />
+        <text x='270' y='333' textAnchor='middle' fontSize='15' fill='#FFFFFF'>旅行社</text>
+        <rect x='470' y='210' width='130' height='110' rx='10' fill='#1E4FA8' />
+        <text x='535' y='256' textAnchor='middle' fontSize='18' fontWeight='bold' fill='#FFFFFF'>游客</text>
+        <text x='535' y='282' textAnchor='middle' fontSize='13' fill='#DCE8FA'>多端购票</text>
+        <line x1='144' y1='238' x2='206' y2='148' stroke='#8B97A8' strokeWidth='2' markerEnd='url(#ah4)' />
+        <line x1='144' y1='265' x2='206' y2='238' stroke='#8B97A8' strokeWidth='2' markerEnd='url(#ah4)' />
+        <line x1='144' y1='292' x2='206' y2='328' stroke='#8B97A8' strokeWidth='2' markerEnd='url(#ah4)' />
+        <line x1='330' y1='148' x2='466' y2='250' stroke='#8B97A8' strokeWidth='2' markerEnd='url(#ah4)' />
+        <line x1='330' y1='238' x2='466' y2='265' stroke='#8B97A8' strokeWidth='2' markerEnd='url(#ah4)' />
+        <line x1='330' y1='328' x2='466' y2='280' stroke='#8B97A8' strokeWidth='2' markerEnd='url(#ah4)' />
+        <rect x='40' y='432' width='150' height='42' rx='8' fill='#FDECEA' stroke='#F2A6A0' />
+        <text x='115' y='458' textAnchor='middle' fontSize='14' fill='#B42318'>库存割裂</text>
+        <rect x='205' y='432' width='160' height='42' rx='8' fill='#FDECEA' stroke='#F2A6A0' />
+        <text x='285' y='458' textAnchor='middle' fontSize='14' fill='#B42318'>对账慢 T+7</text>
+        <rect x='380' y='432' width='170' height='42' rx='8' fill='#FDECEA' stroke='#F2A6A0' />
+        <text x='465' y='458' textAnchor='middle' fontSize='14' fill='#B42318'>渠道数据孤岛</text>
+      </svg>
+    </Box>
+    <Box style={{ width: '45%', padding: '52px 44px', justifyContent: 'center', gap: 16 }}>
+      <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0E3F8C' }}>背景与行业痛点</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.7 }}>景区门票经多层代理商、OTA、旅行社转售，链路长、库存分散，渠道与财务数据难以对齐。</Text>
+      <Box style={{ gap: 12, marginTop: 2 }}>
+        {[['渠道库存不透明', '各分销端库存无法实时对齐，超卖与空卖并存'],
+          ['结算对账滞后', '人工对账周期长，财务与渠道账目难以核对'],
+          ['数据孤岛严重', '订单、票码、结算分散，缺乏统一视图']].map((it, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+            <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#1E4FA8', marginTop: 7 }} />
+            <Box>
+              <Text style={{ fontSize: 17, fontWeight: '600', color: '#1A2230' }}>{it[0]}</Text>
+              <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 2 }}>{it[1]}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ marginTop: 10, padding: '16px 18px', background: '#E8EFF8', borderLeft: '4px solid #1E4FA8', borderRadius: 8 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>课题意义</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>构建统一的分销平台，集中渠道库存与结算，提升景区运转效率，具备明确工程价值。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

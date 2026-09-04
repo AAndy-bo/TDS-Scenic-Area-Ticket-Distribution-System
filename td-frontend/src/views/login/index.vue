@@ -68,15 +68,28 @@ async function onSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1f2d3d, #409eff);
+  /* 品牌藏蓝底 + 两处柔和径向光晕，替代原 45° 线性蓝渐变（通用 AI 指纹） */
+  background:
+    radial-gradient(circle at 18% 14%, rgba(61, 123, 217, 0.38) 0%, rgba(14, 63, 140, 0) 55%),
+    radial-gradient(circle at 84% 82%, rgba(255, 193, 7, 0.14) 0%, rgba(14, 63, 140, 0) 50%),
+    var(--tds-navy);
 }
 .login-card {
-  width: 360px;
+  width: 380px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(10, 47, 107, 0.32);
 }
 .title {
   text-align: center;
-  margin: 0 0 20px;
-  font-size: 18px;
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tds-navy);
+}
+.login-card .el-form {
+  margin-top: 20px;
 }
 .submit {
   width: 100%;
@@ -84,6 +97,7 @@ async function onSubmit() {
 .hint {
   text-align: center;
   font-size: 12px;
-  color: #999;
+  color: var(--tds-ink-3);
+  line-height: 1.6;
 }
 </style>

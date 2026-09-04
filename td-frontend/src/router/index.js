@@ -53,10 +53,16 @@ const routes = [
         component: () => import('@/views/UserManage.vue'),
         meta: { title: '用户管理', icon: 'User', roles: ['ADMIN'] }
       },
-      ...businessRoutes.filter((r) => r.name !== 'dashboard' && r.name !== 'user')
+      ...businessRoutes.filter((r) => r.name !== 'dashboard' && r.name !== 'user'),
+      // 未知路径：品牌化 404（保留侧边栏并提供返回入口），不再静默重定向到看板
+      {
+        path: ':pathMatch(.*)*',
+        name: 'not-found',
+        component: () => import('@/views/NotFound.vue'),
+        meta: { title: '页面不存在' }
+      }
     ]
-  },
-  { path: '/:pathMatch(.*)*', redirect: '/dashboard' }
+  }
 ]
 
 const router = createRouter({

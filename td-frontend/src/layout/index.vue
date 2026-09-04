@@ -1,24 +1,34 @@
 <template>
   <el-container class="layout">
-    <el-aside width="220px" class="aside">
-      <div class="logo">TDS 门票分销</div>
+    <el-aside :width="collapsed ? '64px' : '220px'" class="aside">
+      <div class="logo">
+        <span v-if="!collapsed" class="logo-text">TDS 门票分销</span>
+        <span v-else class="logo-mark">T</span>
+      </div>
       <el-menu
         :default-active="activeMenu"
+        :collapse="collapsed"
+        :collapse-transition="true"
         router
-        background-color="#1f2d3d"
-        text-color="#bfcbd9"
-        active-text-color="#409eff"
+        background-color="#0e3f8c"
+        text-color="#c7d7f0"
+        active-text-color="#ffffff"
       >
         <el-menu-item v-for="m in visibleMenus" :key="m.path" :index="m.path">
           <el-icon v-if="m.meta.icon"><component :is="m.meta.icon" /></el-icon>
-          <span>{{ m.meta.title }}</span>
+          <template #title>{{ m.meta.title }}</template>
         </el-menu-item>
       </el-menu>
     </el-aside>
 
     <el-container>
       <el-header class="header">
-        <span class="title">景区门票分销管理系统</span>
+        <div class="header-left">
+          <el-button link class="collapse-btn" :title="collapsed ? '展开菜单' : '收起菜单'" @click="collapsed = !collapsed">
+            <el-icon :size="20"><component :is="collapsed ? 'Expand' : 'Fold'" /></el-icon>
+          </el-button>
+          <span class="title">景区门票分销管理系统</span>
+        </div>
         <div class="user">
           <el-dropdown @command="onCommand">
             <span class="user-link">
@@ -57,7 +67,7 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import menuConfig from '@/menu'
@@ -79,6 +89,11 @@ const pwdRules = {
 }
 
 const activeMenu = computed(() => route.path)
+
+// 侧边栏折叠状态（本地记忆，刷新后保持）
+const COLLAPSE_KEY = 'tds-aside-collapsed'
+const collapsed = ref(localStorage.getItem(COLLAPSE_KEY) === '1')
+watch(collapsed, (v) => localStorage.setItem(COLLAPSE_KEY, v ? '1' : '0'))
 
 // 按角色过滤菜单(M1 角色数据就绪后生效; M0 全显示)
 const visibleMenus = computed(() => {
@@ -118,7 +133,9 @@ function onCommand(cmd) {
   height: 100%;
 }
 .aside {
-  background: #1f2d3d;
+  background: var(--tds-navy);
+  transition: width 0.25s ease;
+  overflow-x: hidden;
 }
 .logo {
   height: 56px;
@@ -126,7 +143,11 @@ function onCommand(cmd) {
   text-align: center;
   color: #fff;
   font-weight: 600;
-  background: #18222e;
+  letter-spacing: 0.02em;
+  background: var(--tds-navy-deep);
+}
+.logo-mark {
+  font-size: 18px;
 }
 .header {
   display: flex;
@@ -135,9 +156,19 @@ function onCommand(cmd) {
   background: #fff;
   border-bottom: 1px solid #e6e6e6;
 }
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.collapse-btn {
+  padding: 4px;
+  color: var(--tds-ink-2);
+}
 .title {
   font-size: 16px;
   font-weight: 600;
+  color: var(--tds-ink);
 }
 .user-link {
   cursor: pointer;
@@ -146,6 +177,19 @@ function onCommand(cmd) {
   gap: 4px;
 }
 .main {
-  background: #f0f2f5;
+  background: #f7f9fc;
+}
+
+/* 菜单：收起边框、统一 hover / 选中态为品牌蓝 */
+.aside :deep(.el-menu) {
+  border-right: none;
+}
+.aside :deep(.el-menu-item) {
+  --el-menu-hover-bg-color: #163c7e;
+}
+.aside :deep(.el-menu-item.is-active) {
+  background-color: var(--tds-blue);
+  color: #fff;
+  font-weight: 500;
 }
 </style>

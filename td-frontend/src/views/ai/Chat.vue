@@ -122,7 +122,13 @@ onMounted(scrollBottom)
 </script>
 
 <style scoped>
-.chat { padding: 8px; height: calc(100vh - 120px); }
+.chat {
+  padding: 8px;
+  /* 先写 vh 兜底，再用 dvh 覆盖：移动端地址栏收起时不会跳动 */
+  height: calc(100vh - 120px);
+  height: calc(100dvh - 120px);
+  min-height: 420px;
+}
 .chat-card { height: 100%; display: flex; flex-direction: column; }
 .chat-header { display: flex; align-items: center; gap: 10px; }
 .new-btn { margin-left: auto; }
@@ -130,12 +136,12 @@ onMounted(scrollBottom)
 .msg-row { display: flex; gap: 10px; margin-bottom: 16px; }
 .msg-row.right { flex-direction: row-reverse; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
-.avatar.user { background: #409eff; }
-.avatar.assistant { background: #67c23a; }
+.avatar.user { background: var(--tds-blue); }
+.avatar.assistant { background: var(--tds-blue-mid); }
 .bubble-wrap { max-width: 76%; }
 .bubble { padding: 10px 14px; border-radius: 10px; line-height: 1.6; word-break: break-word; }
-.bubble.user { background: #ecf5ff; color: #303133; }
-.bubble.assistant { background: #f4f4f5; color: #303133; }
+.bubble.user { background: var(--tds-tint-1); color: var(--tds-ink); }
+.bubble.assistant { background: var(--tds-tint-2); color: var(--tds-ink); }
 .degraded-tag { display: inline-block; font-size: 11px; color: #e6a23c; margin-right: 6px; }
 .sources { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .src-label { color: #909399; font-size: 12px; }

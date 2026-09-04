@@ -1,0 +1,26 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 100, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flex: 1, flexDirection: 'row', padding: '52px 48px', gap: 28 }}>
+    <Box style={{ width: '45%', justifyContent: 'center', gap: 14 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>部署要点</Text>
+      <Box style={{ gap: 12 }}>
+        {['Spring Boot 静态托管前端（无需 Nginx）', 'SpaWebConfig 提供 history 路由兜底', 'start-all 一键拉起三服务（Ollama / AI 8000 / 后端 8080）', '运行时冒烟：/ 200、/api/health 200、SPA fallback 生效'].map((t,i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+            <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#1E4FA8', marginTop: 7 }} />
+            <Text style={{ fontSize: 16, color: '#4A5568' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ width: '55%', gap: 16 }}>
+      <Box style={{ padding: '18px 20px', background: '#E8EFF8', borderLeft: '4px solid #1E4FA8', borderRadius: 8 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>总结</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>完成「需求 → 设计 → 实现 → 测试 → 部署」全链路交付，景区分销核心场景可端到端运行。</Text>
+      </Box>
+      <Box style={{ padding: '18px 20px', background: '#F7F9FC', borderLeft: '4px solid #FFC107', borderRadius: 8 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>展望</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>RAG 引入 rerank / topK 调优与更优模型以提升忠实度；扩展分销渠道与运营报表能力。</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

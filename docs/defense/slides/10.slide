@@ -1,0 +1,54 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', flexDirection: 'row' }}>
+  <Box style={{ width: '50%', background: '#0E3F8C', padding: '40px 36px', justifyContent: 'center' }}>
+    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 14 }}>AI 模块处理链路</Text>
+    <svg width={540} height={480} viewBox='0 0 600 540'>
+      <rect x='20' y='235' width='120' height='70' rx='10' fill='#1E4FA8' />
+      <text x='80' y='265' textAnchor='middle' fontSize='14' fill='#FFFFFF'>自然语言</text>
+      <text x='80' y='288' textAnchor='middle' fontSize='14' fill='#FFFFFF'>输入</text>
+      <rect x='190' y='225' width='120' height='90' rx='10' fill='#3D7BD9' />
+      <text x='250' y='262' textAnchor='middle' fontSize='16' fontWeight='bold' fill='#FFFFFF'>意图</text>
+      <text x='250' y='286' textAnchor='middle' fontSize='16' fontWeight='bold' fill='#FFFFFF'>路由</text>
+      {[['RAG 政策问答',30,72],['NL2SQL 查数',150,192],['智能报告生成',290,332],['对话助手',410,452]].map((c,i) => (
+        <g key={i}>
+          <rect x='410' y={c[1]} width='170' height='84' rx='10' fill='#E8EFF8' stroke='#BBD0F2' />
+          <text x='495' y={c[2]-8} textAnchor='middle' fontSize='15' fontWeight='bold' fill='#0E3F8C'>{c[0]}</text>
+        </g>
+      ))}
+      <text x='495' y='104' textAnchor='middle' fontSize='11' fill='#3D7BD9'>向量库 ChromaDB</text>
+      <line x1='140' y1='270' x2='190' y2='270' stroke='#BBD0F2' strokeWidth='2' />
+      <line x1='310' y1='270' x2='408' y2='72' stroke='#BBD0F2' strokeWidth='2' />
+      <line x1='310' y1='270' x2='408' y2='192' stroke='#BBD0F2' strokeWidth='2' />
+      <line x1='310' y1='270' x2='408' y2='332' stroke='#BBD0F2' strokeWidth='2' />
+      <line x1='310' y1='270' x2='408' y2='452' stroke='#BBD0F2' strokeWidth='2' />
+      <rect x='300' y='168' width='150' height='26' rx='13' fill='#FFC107' />
+      <text x='375' y='186' textAnchor='middle' fontSize='12' fontWeight='bold' fill='#0E3F8C'>sql_guard 9 条规则</text>
+    </svg>
+  </Box>
+  <Box style={{ width: '50%', padding: '44px 40px', justifyContent: 'center', gap: 14 }}>
+    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>AI 智能模块 · 亮点</Text>
+    <Box style={{ gap: 10 }}>
+      {['RAG 政策问答：基于 ChromaDB 向量库的景区政策检索',
+        'NL2SQL 自然语言查数：把问句转为 SQL，sql_guard 安全校验',
+        '智能报告生成：自动汇总渠道与销售数据',
+        '对话助手：面向游客与运营的自然语言交互'].map((t,i) => (
+        <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+          <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#1E4FA8', marginTop: 7 }} />
+          <Text style={{ fontSize: 15, color: '#4A5568' }}>{t}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ height: 1, background: '#E2E8F0', marginVertical: 6 }} />
+    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1E4FA8' }}>评测指标</Text>
+    <Box style={{ gap: 8 }}>
+      {[['NL2SQL 通过率', '90% · 18/20'], ['注入防御', '100% · 10/10'], ['RAG 忠实度', '75% · 15/20'], ['sql_guard 校验', '47/47 全通过']].map((m,i) => (
+        <Box key={i} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: '#F7F9FC', borderRadius: 8 }}>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>{m[0]}</Text>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>{m[1]}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ marginTop: 4, padding: '12px 14px', background: '#E8EFF8', borderLeft: '4px solid #FFC107', borderRadius: 8 }}>
+      <Text style={{ fontSize: 13, color: '#0E3F8C' }}>降级兜底 degraded=true：模型/向量库异常时绝不抛出 5xx，返回友好提示。</Text>
+    </Box>
+  </Box>
+</Slide>

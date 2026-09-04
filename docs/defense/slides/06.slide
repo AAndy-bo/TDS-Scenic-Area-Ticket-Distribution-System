@@ -1,0 +1,50 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 100, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flex: 1, flexDirection: 'row', padding: 0 }}>
+    <Box style={{ width: '40%', padding: '52px 40px', justifyContent: 'center', gap: 14 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>需求分析要点</Text>
+      <Text style={{ fontSize: 15, fontWeight: '600', color: '#1E4FA8', marginTop: 4 }}>功能性需求</Text>
+      <Box style={{ gap: 8 }}>
+        {['渠道管理：分销端准入与库存分配', '产品上架：门票/线路发布', '下单出票：订单与票码生成', '结算对账：渠道结算单核对', '评价：用户对产品打分评论'].map((t, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+            <Box style={{ width: 6, height: 6, borderRadius: 3, background: '#3D7BD9' }} />
+            <Text style={{ fontSize: 15, color: '#4A5568' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Text style={{ fontSize: 15, fontWeight: '600', color: '#1E4FA8', marginTop: 10 }}>非功能性需求</Text>
+      <Box style={{ gap: 8 }}>
+        {['RBAC 权限隔离（管理员 / 渠道 / 游客）', '可观测：接口日志与运行监控'].map((t, i) => (
+          <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+            <Box style={{ width: 6, height: 6, borderRadius: 3, background: '#FFC107' }} />
+            <Text style={{ fontSize: 15, color: '#4A5568' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ width: '60%', background: '#F7F9FC', justifyContent: 'center', alignItems: 'center', padding: 16 }}>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', alignSelf: 'flex-start', marginBottom: 4, marginLeft: 8 }}>核心数据实体关系（7 个）</Text>
+      <svg width={680} height={500} viewBox='0 0 700 560'>
+        <defs>
+          <marker id='ah6' markerWidth='10' markerHeight='10' refX='8' refY='3' orient='auto' markerUnits='strokeWidth'>
+            <path d='M0,0 L8,3 L0,6 Z' fill='#8B97A8' />
+          </marker>
+        </defs>
+        {[['User',30,30],['ScenicSpot',265,30],['TourRoute',500,30],['Order',30,240],['Product',265,240],['Comment',500,240],['OrderItem',265,450]].map((e,i) => (
+          <g key={i}>
+            <rect x={e[1]} y={e[2]} width={170} height={64} rx={9} fill='#FFFFFF' stroke='#1E4FA8' strokeWidth={1.5} />
+            <text x={e[1]+85} y={e[2]+30} textAnchor='middle' fontSize={15} fontWeight='bold' fill='#0E3F8C'>{e[0]}</text>
+            <text x={e[1]+85} y={e[2]+50} textAnchor='middle' fontSize={11} fill='#8B97A8'>entity</text>
+          </g>
+        ))}
+        <line x1='115' y1='94' x2='115' y2='240' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+        <line x1='115' y1='304' x2='350' y2='450' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+        <line x1='350' y1='304' x2='350' y2='450' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+        <line x1='350' y1='94' x2='350' y2='240' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+        <line x1='435' y1='62' x2='500' y2='62' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+        <line x1='200' y1='62' x2='495' y2='240' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+        <line x1='435' y1='272' x2='500' y2='272' stroke='#8B97A8' strokeWidth='1.8' markerEnd='url(#ah6)' />
+      </svg>
+    </Box>
+  </Box>
+</Slide>

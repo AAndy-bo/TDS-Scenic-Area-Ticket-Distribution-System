@@ -21,6 +21,17 @@ from typing import Any
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
+# 支持以脚本方式直接运行: python app/main.py
+# 脚本模式下 __package__ 为空, 相对导入无法解析; 这里把项目根加入 sys.path
+# 并补上包名, 让下面的 `from . import ...` 仍能正确工作。
+# 通过 uvicorn / -m 启动时 __package__ 已是 "app", 此块不生效。
+if __package__ in (None, ""):
+    import os
+    import sys
+
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    __package__ = "app"
+
 from . import analysis, config, nl2sql, rag, vectorstore
 from .ollama_client import is_ready, missing_models, ollama_health
 
@@ -120,3 +131,10 @@ class ReportReq(BaseModel):
 def analysis_report(req: ReportReq):
     """基于 Java 侧聚合好的统计 JSON 生成 Markdown 分析报告。"""
     return analysis.generate(req.statJson, req.rangeStart, req.rangeEnd, req.dimension)
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    # 端口 8000 与 docs/部署手册.md、tools/start-all.bat 保持一致
+    uvicorn.run(app, host="127.0.0.1", port=8000)
